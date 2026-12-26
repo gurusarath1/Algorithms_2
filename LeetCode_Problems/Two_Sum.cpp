@@ -22,20 +22,26 @@ Output: [0,1]
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        
-        map<int, int>mapX;
-        vector<int> indices;
-        
-        for(int i=0; i<nums.size(); i++)
-        {
-            if(mapX[target - nums[i]] > 0)
-            {
-                indices.push_back(mapX[target - nums[i]] - 1);
-                indices.push_back(i);
-                return indices;
-            }
-            mapX[nums[i]] = i+1;
+
+        int N = nums.size();
+        vector<pair<int,int>> nums_idexed(N);
+        for(int i=0; i<N; i++) {
+            nums_idexed[i] = {nums[i], i};
         }
-        return indices;   
+        sort(nums_idexed.begin(), nums_idexed.end());
+
+        int i=0, j=N-1;
+        while(i < j) {
+            int sum = nums_idexed[i].first + nums_idexed[j].first;
+            if(sum < target) {
+                i++;
+            } else if(sum > target) {
+                j--;
+            } else {
+                return {nums_idexed[i].second, nums_idexed[j].second};
+            }
+        }
+        
+        return {};
     }
 };
